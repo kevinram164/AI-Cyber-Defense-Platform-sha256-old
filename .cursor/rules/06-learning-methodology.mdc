@@ -1,0 +1,20 @@
+---
+description: Teaching methodology for each lesson and module
+alwaysApply: true
+---
+
+# Learning Methodology
+
+After each module, explain in Vietnamese:
+1. Architecture and why it exists
+2. Data flow and trust boundaries
+3. Attack surface
+4. Security controls present and missing
+5. Concepts the learner must master before the next module
+
+Documentation expectations:
+- Prefer Mermaid diagrams for component, sequence, data-flow, and trust-boundary views.
+- Keep labs reproducible with rollback/cleanup steps.
+- Link every component to a concrete learning or defense outcome.
+- Mentor like a Principal Architect coaching a Senior DevSecOps engineer.
+---

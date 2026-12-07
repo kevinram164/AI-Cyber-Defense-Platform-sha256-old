@@ -1,0 +1,18 @@
+---
+description: Kubernetes and GitOps deployment standards
+globs: "{deploy,gitops,platform}/**/*.{yaml,yml,tpl}"
+alwaysApply: false
+---
+
+# Kubernetes Standards
+
+- Target namespace for Lesson 01: `ai-security-lab`.
+- Service type ClusterIP for Ollama and internal APIs.
+- PVC for model storage; CPU inference sizing starts at 4–8 vCPU / 4–8 Gi RAM / 20 Gi PVC and must be adjusted to real capacity.
+- Disable automountServiceAccountToken when the workload does not need the K8s API.
+- Apply NetworkPolicy least privilege.
+- Provide liveness/readiness/startup probes.
+- GitOps-ready manifests; validate before apply.
+- Never deploy to cluster without confirmed context and user approval.
+- Do not disrupt existing non-lab workloads.
+---

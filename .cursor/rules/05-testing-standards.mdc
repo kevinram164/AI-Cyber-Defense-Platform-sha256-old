@@ -1,0 +1,23 @@
+---
+description: Security and functional testing standards
+globs: "{security,tests,labs,reports}/**/*"
+alwaysApply: false
+---
+
+# Testing Standards
+
+Follow: Understand → Build → Test → Defend → Detect → Respond → Evaluate.
+
+Each security test case must include:
+- Test ID, threat description, preconditions, procedure
+- Expected vs actual result, evidence, security impact
+- MITRE ATT&CK / ATLAS and OWASP mappings when applicable
+
+Rules:
+- Load cases from YAML/JSON; persist JSON results + Markdown reports.
+- Record Attack Success Rate, latency, token usage, model version, config.
+- Repeat tests when assessing LLM nondeterminism.
+- Mode A vulnerable ≠ guaranteed exploit success.
+- Absence of a leaked secret ≠ proof of complete safety.
+- Never fabricate results; use `NOT TESTED` when pending.
+---

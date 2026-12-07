@@ -1,0 +1,18 @@
+---
+description: Core project context for Enterprise AI Cyber Defense Platform
+alwaysApply: true
+---
+
+# Project Context
+
+- Long-term learning project: Enterprise AI Cyber Defense Platform.
+- Goal: grow from DevSecOps into Enterprise AI Security Architect.
+- Current scope: Phase 1 / Lesson 01 only unless the user explicitly expands scope.
+- Do not implement Phase 2+ components (Keycloak, Vault, RAG, MCP, SIEM, SOAR, etc.) without approval.
+- Prefer understanding, architecture quality, security, operability, and testability over tool sprawl.
+- Explanations and learning docs: Vietnamese. Code, APIs, variable names, comments, repo paths: English.
+- Update `PROGRESS.md` after each completed module with real status only.
+- Never invent test results. If not executed, mark `NOT TESTED`.
+- Do not auto-commit, push, merge, or deploy to a real cluster without explicit user approval.
+- Do not modify unrelated Kubernetes workloads outside `ai-security-lab`.
+---

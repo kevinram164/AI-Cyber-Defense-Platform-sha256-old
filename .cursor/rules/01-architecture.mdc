@@ -1,0 +1,20 @@
+---
+description: Architecture constraints for Lesson 01 and future phases
+alwaysApply: true
+---
+
+# Architecture Rules
+
+## Lesson 01 target flow
+
+```text
+User → Chat Web UI → FastAPI Chat Backend → Ollama API → IBM Granite → PVC
+```
+
+- Namespace: `ai-security-lab`.
+- Serving: Ollama, CPU inference, ClusterIP only, no public Ingress for LLM.
+- Keep modules purposeful; each added component must solve a named problem.
+- Do not change the agreed architecture without documenting an ADR and user approval.
+- Reuse existing cluster capabilities when safe; do not assume free GPU or idle full node capacity.
+- Prefer small/quantized models (about 1B–3B) for early phases.
+---

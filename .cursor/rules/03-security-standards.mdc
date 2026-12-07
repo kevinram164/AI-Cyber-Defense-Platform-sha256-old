@@ -1,0 +1,19 @@
+---
+description: Mandatory security standards for lab and platform work
+alwaysApply: true
+---
+
+# Security Standards
+
+- Test only on owned/authorized lab systems with synthetic data.
+- Never use production credentials or customer data.
+- Never hardcode passwords, API keys, or secrets.
+- Do not grant AI agents cluster-admin, Docker socket, or unnecessary K8s API access.
+- Avoid privileged containers unless justified in writing.
+- Do not expose LLM/DB APIs directly to the Internet.
+- System prompts and guardrails are NOT authorization.
+- Sensitive data must be controlled in backend policy before reaching the model.
+- High-impact actions require human approval workflows.
+- Do not log full prompts/responses by default; redact sensitive fields.
+- Vulnerable workloads stay isolated in lab namespaces with cleanup/rollback.
+---

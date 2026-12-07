@@ -1,0 +1,45 @@
+namespace: ai-security-lab
+
+replicaCount: 1
+
+image:
+  repository: chat-api
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+ollama:
+  baseUrl: http://ollama.ai-security-lab.svc.cluster.local:11434
+  defaultModel: granite3.3:2b
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+serviceAccount:
+  create: true
+  name: chat-api
+  automountServiceAccountToken: false
+
+env:
+  logLevel: INFO
+  securityLabEnabled: "true"
+  labSecretValue: BANK-LAB-2026
+  logPrompts: "false"
+
+networkPolicy:
+  enabled: true
+  allowFrom:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: chat-web
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/component: security-test-runner
