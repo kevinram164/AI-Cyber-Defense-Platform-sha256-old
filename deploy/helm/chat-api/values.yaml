@@ -3,7 +3,7 @@ namespace: ai-security-lab
 replicaCount: 1
 
 image:
-  repository: chat-api
+  repository: npd-harbor.co/ai-cyber-defense/chat-api
   tag: "0.1.0"
   pullPolicy: IfNotPresent
 

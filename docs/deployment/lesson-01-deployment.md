@@ -30,6 +30,19 @@ kubectl -n ai-security-lab get pods,svc,pvc,jobs
 
 Chi tiết: `platform/llm-serving/README.md`
 
+## CI – Jenkins (tái sử dụng shared library)
+
+Catalog project: `ai-cyber-defense` trong `jenkins-shared-library`.
+
+```text
+Jenkinsfile → platformPipeline(project: ai-cyber-defense)
+  → Kaniko build chat-api / chat-web
+  → push npd-harbor.co/ai-cyber-defense/*
+  → bump deploy/lab/values/values-images-*.yaml
+```
+
+Chi tiết: `pipelines/jenkins/README.md`
+
 ## Rollback / cleanup (sơ bộ)
 
 ```bash

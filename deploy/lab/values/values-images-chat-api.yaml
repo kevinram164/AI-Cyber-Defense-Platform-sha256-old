@@ -1,0 +1,5 @@
+# Updated by Jenkins platformPipeline (Kaniko → Harbor → sed tag bump).
+image:
+  repository: npd-harbor.co/ai-cyber-defense/chat-api
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent

@@ -40,11 +40,13 @@ Cập nhật theo tiến độ thực tế. Không ghi kết quả kiểm thử 
 - Default model: `granite3.3:2b` (verify before pull).
 - Synthetic secret `BANK-LAB-2026` for lab only.
 - No cluster mutations from this session.
+- CI tái sử dụng `jenkins-shared-library` / `platformPipeline` (project `ai-cyber-defense`); không viết pipeline riêng.
+- Harbor: `npd-harbor.co/ai-cyber-defense`; Vault Harbor path tái sử dụng `platform/harbor`.
 
 ## Next actions for user
 
-1. Chạy discovery read-only trên máy có kubectl.
-2. Build images (chat-api, chat-web) đẩy Harbor.
-3. Deploy Ollama → pull model → deploy API/UI.
-4. Chạy security runner với `--iterations 3` (hoặc hơn).
-5. Review kết quả thật trong `reports/`.
+1. Push thay đổi `jenkins-shared-library` (catalog `ai-cyber-defense`) lên `main`.
+2. Tạo Harbor project `ai-cyber-defense` (robot push dùng Vault `platform/harbor`).
+3. Tạo Jenkins job trỏ `AI-Cyber-Defense-Platform`, chạy `BUILD_TARGET=all`.
+4. Discovery read-only + deploy Ollama → API/UI từ image Harbor.
+5. Chạy security runner (`--iterations 3`) và review `reports/`.

@@ -15,3 +15,5 @@ All notable changes to this project are documented in this file.
 - Observability baseline docs and Prometheus/OTEL instrumentation hooks.
 - Lesson 01 threat model (STRIDE + OWASP LLM mapping).
 - Cluster discovery helper script (`scripts/cluster-discovery.ps1`).
+- Jenkins integration: root `Jenkinsfile` using `@Library('platform')` / `platformPipeline`.
+- GitOps image values: `deploy/lab/values/values-images-chat-api.yaml`, `values-images-chat-web.yaml`.

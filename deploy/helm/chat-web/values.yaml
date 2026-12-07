@@ -2,7 +2,7 @@ namespace: ai-security-lab
 replicaCount: 1
 
 image:
-  repository: chat-web
+  repository: npd-harbor.co/ai-cyber-defense/chat-web
   tag: "0.1.0"
   pullPolicy: IfNotPresent
 
