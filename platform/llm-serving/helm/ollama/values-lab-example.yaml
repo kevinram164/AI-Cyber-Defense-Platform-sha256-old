@@ -1,0 +1,19 @@
+# Example overrides for homelab. Copy and adjust; do not commit secrets.
+namespace: ai-security-lab
+
+resources:
+  requests:
+    cpu: "2"
+    memory: 4Gi
+  limits:
+    cpu: "6"
+    memory: 8Gi
+
+persistence:
+  enabled: true
+  # Set to your real StorageClass after discovery, e.g. "vsphere-csi" / "local-path"
+  storageClassName: ""
+  size: 20Gi
+
+model:
+  name: granite3.3:2b

@@ -1,0 +1,96 @@
+# Lesson 01 defaults — adjust to real cluster capacity before deploy.
+namespace: ai-security-lab
+createNamespace: true
+
+nameOverride: ollama
+fullnameOverride: ""
+
+replicaCount: 1
+
+image:
+  repository: ollama/ollama
+  tag: "0.6.5"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 11434
+  targetPort: 11434
+
+resources:
+  requests:
+    cpu: "4"
+    memory: 4Gi
+  limits:
+    cpu: "8"
+    memory: 8Gi
+
+persistence:
+  enabled: true
+  storageClassName: ""
+  accessModes:
+    - ReadWriteOnce
+  size: 20Gi
+  mountPath: /root/.ollama
+
+# Model pull is performed via documented job/commands after pod is Ready.
+model:
+  name: granite3.3:2b
+  # Alternative candidates if granite3.3:2b unavailable:
+  # - granite3.1-moe:1b
+  # - granite3-dense:2b
+
+serviceAccount:
+  create: true
+  name: ollama
+  automountServiceAccountToken: false
+
+podSecurityContext:
+  fsGroup: 0
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  # Ollama official image historically expects writable model dir as root in simple labs.
+  # Keep runAsNonRoot false for Lesson 01 compatibility; revisit in hardening phase.
+  runAsNonRoot: false
+  runAsUser: 0
+
+probes:
+  liveness:
+    path: /
+    port: 11434
+    initialDelaySeconds: 30
+    periodSeconds: 20
+    timeoutSeconds: 5
+    failureThreshold: 6
+  readiness:
+    path: /
+    port: 11434
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 6
+
+networkPolicy:
+  enabled: true
+  # CIDR/podSelector of allowed clients (chat-backend + optional lab runners)
+  allowFrom:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: chat-api
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/component: security-test-runner
+  # Also allow same-namespace admin debugging pods labeled explicitly
+  allowNamespaceDebugLabel:
+    app.kubernetes.io/part-of: ai-security-lab
+    app.kubernetes.io/component: lab-debug
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+extraEnv: []

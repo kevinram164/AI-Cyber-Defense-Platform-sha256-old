@@ -1,0 +1,22 @@
+---
+description: Coding standards for backend, frontend, and infra
+globs: "{apps,platform,security,tests,scripts}/**/*.{py,ts,tsx,js,yml,yaml}"
+alwaysApply: false
+---
+
+# Coding Standards
+
+## Backend
+- Python 3.12 when compatible; FastAPI + Pydantic + type hints.
+- Structured JSON logging; request IDs; health/readiness endpoints.
+- Async where beneficial; unit + integration tests; OpenAPI docs.
+
+## Frontend
+- React/Next.js + TypeScript + Tailwind; enterprise dark-mode lab UI.
+- Show request ID, token usage, latency, and security lab mode clearly.
+
+## Infra
+- Kubernetes-native Helm charts; pin image versions/digests (no `latest`).
+- Always set requests/limits, probes, NetworkPolicy, non-root securityContext, ServiceAccount, RBAC.
+- Secrets via references only; never hardcode credentials.
+---

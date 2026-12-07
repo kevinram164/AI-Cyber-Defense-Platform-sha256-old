@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Node / frontend
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Test / coverage / reports artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+reports/**/*.json
+!reports/.gitkeep
+labs/**/results/
+*.log
+
+# Secrets and local overrides
+*.pem
+*.key
+secrets/
+**/values.local.yaml
+**/override.yaml
+
+# Model / data caches (local)
+models/
+*.gguf
+*.bin
+.ollama/
+
+# Terraform / local state (future)
+.terraform/
+*.tfstate*
