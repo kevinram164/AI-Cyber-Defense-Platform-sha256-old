@@ -8,6 +8,8 @@ Phương pháp mỗi lesson: **Understand (sách) → Build (lab) → Test / Def
 
 > Sách chạy Colab/GPU; lab của bạn dùng **CPU + `qwen2.5:3b`**. Học nguyên lý từ sách, triển khai theo repo.
 
+Muốn hiểu nhanh từng chương: [`book-intuition-cheatsheet-phase01.md`](book-intuition-cheatsheet-phase01.md) (intuition card + map lab, ~20–40 phút/chương).
+
 ---
 
 ## Tổng quan lộ trình đọc
