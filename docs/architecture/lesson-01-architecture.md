@@ -10,7 +10,7 @@ flowchart LR
   POL --> OLL[Ollama API]
   OLL --> MODEL[IBM Granite]
   MODEL --> PVC[(PVC Model Storage)]
-  API --> METRICS[/metrics]
+  API --> METRICS["Prometheus /metrics"]
   TR[Security Test Runner] --> API
 ```
 
@@ -56,8 +56,8 @@ flowchart TB
     NP2[NetworkPolicy chat-api]
   end
   WEB --> API --> OLL --> PVC
-  NP1 -. allow from chat-api .-> OLL
-  NP2 -. allow from chat-web .-> API
+  NP1 -.->|"allow from chat-api"| OLL
+  NP2 -.->|"allow from chat-web"| API
 ```
 
 ## Trust Boundary Diagram
@@ -74,7 +74,9 @@ flowchart LR
   subgraph ModelRuntime[Model Runtime]
     Ollama
   end
-  Browser -->|all input hostile| ChatWeb --> ChatAPI -->|not an authz engine| Ollama
+  Browser -->|"all input hostile"| ChatWeb
+  ChatWeb --> ChatAPI
+  ChatAPI -->|"not an authz engine"| Ollama
 ```
 
 ## Design decisions
