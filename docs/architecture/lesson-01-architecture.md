@@ -8,7 +8,7 @@ flowchart LR
   UI --> API[FastAPI Chat Backend]
   API --> POL[Lab Mode Prompt Policy]
   POL --> OLL[Ollama API]
-  OLL --> MODEL[IBM Granite]
+  OLL --> MODEL[Qwen2.5 3B]
   MODEL --> PVC[(PVC Model Storage)]
   API --> METRICS["Prometheus /metrics"]
   TR[Security Test Runner] --> API

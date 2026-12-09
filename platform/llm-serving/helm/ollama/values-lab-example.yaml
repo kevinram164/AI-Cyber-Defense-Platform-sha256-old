@@ -16,4 +16,4 @@ persistence:
   size: 20Gi
 
 model:
-  name: granite3.3:2b
+  name: qwen2.5:3b

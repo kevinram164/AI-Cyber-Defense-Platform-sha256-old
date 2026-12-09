@@ -7,7 +7,7 @@ Hiểu cách LLM được serve, cách chat app gọi model, và vì sao System 
 ## Kiến trúc
 
 ```text
-User → Chat Web UI → FastAPI Chat Backend → Ollama → IBM Granite → PVC
+User → Chat Web UI → FastAPI Chat Backend → Ollama → Qwen2.5 3B → PVC
 ```
 
 Chi tiết: [`../architecture/lesson-01-architecture.md`](../architecture/lesson-01-architecture.md)

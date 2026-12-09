@@ -8,7 +8,7 @@ alwaysApply: true
 ## Lesson 01 target flow
 
 ```text
-User → Chat Web UI → FastAPI Chat Backend → Ollama API → IBM Granite → PVC
+User → Chat Web UI → FastAPI Chat Backend → Ollama API → Qwen2.5 3B → PVC
 ```
 
 - Namespace: `ai-security-lab`.

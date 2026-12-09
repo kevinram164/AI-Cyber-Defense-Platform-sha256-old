@@ -5,7 +5,7 @@
 Kiến trúc:
 
 ```text
-User → Chat Web UI → FastAPI Chat Backend → Ollama API → IBM Granite → PVC
+User → Chat Web UI → FastAPI Chat Backend → Ollama API → Qwen2.5 3B → PVC
 ```
 
 Namespace: `ai-security-lab`  
@@ -47,7 +47,7 @@ flowchart TD
   UI -->|JSON chat request + X-Request-ID| API[Chat API]
   API -->|Compose messages + lab mode policy| POL[Prompt Policy]
   POL -->|messages| OLL[Ollama]
-  OLL --> M[Granite weights on PVC]
+  OLL --> M[Qwen2.5 weights on PVC]
   API -->|metrics/logs/traces| OBS[Observability]
   TR[Security Test Runner] -->|API calls Mode A/B| API
 ```

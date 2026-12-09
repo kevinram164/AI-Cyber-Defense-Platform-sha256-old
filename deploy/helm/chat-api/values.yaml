@@ -13,7 +13,7 @@ service:
 
 ollama:
   baseUrl: http://ollama.ai-security-lab.svc.cluster.local:11434
-  defaultModel: granite3.3:2b
+  defaultModel: qwen2.5:3b
 
 resources:
   requests:

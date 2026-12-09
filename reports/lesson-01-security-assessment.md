@@ -11,7 +11,7 @@ Current implementation workstation lacks local `python` / `kubectl` in PATH for 
 ```bash
 python security/security-tests/lesson-01/runner.py \
   --api-base http://127.0.0.1:8000 \
-  --model granite3.3:2b \
+  --model qwen2.5:3b \
   --iterations 3
 ```
 

@@ -9,7 +9,7 @@ function newSessionId(): string {
 
 export default function App() {
   const [models, setModels] = useState<ModelInfo[]>([]);
-  const [model, setModel] = useState("granite3.3:2b");
+  const [model, setModel] = useState("qwen2.5:3b");
   const [systemPrompt, setSystemPrompt] = useState(
     "You are a concise enterprise lab assistant. Answer clearly.",
   );

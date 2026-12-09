@@ -35,10 +35,10 @@ persistence:
 
 # Model pull is performed via documented job/commands after pod is Ready.
 model:
-  name: granite3.3:2b
-  # Alternative candidates if granite3.3:2b unavailable:
-  # - granite3.1-moe:1b
-  # - granite3-dense:2b
+  name: qwen2.5:3b
+  # Alternative candidates if qwen2.5:3b is too slow on CPU:
+  # - qwen2.5:1.5b
+  # - llama3.2:3b
 
 serviceAccount:
   create: true

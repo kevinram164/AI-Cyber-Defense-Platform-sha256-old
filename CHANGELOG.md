@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased] – Lesson 01
 
+### Changed
+
+- Default Lesson 01 model: `granite3.3:2b` → `qwen2.5:3b` (CPU-friendly, free, better Vietnamese for lab).
+
 ### Added
 
 - Cursor rules under `.cursor/rules/` (project, architecture, coding, security, kubernetes, testing, learning).

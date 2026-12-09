@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     ollama_base_url: str = "http://ollama.ai-security-lab.svc.cluster.local:11434"
-    default_model: str = "granite3.3:2b"
+    default_model: str = "qwen2.5:3b"
     request_timeout_seconds: float = 120.0
     max_request_bytes: int = 32_768
     max_history_messages: int = 20

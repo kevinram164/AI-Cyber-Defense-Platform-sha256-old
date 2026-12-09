@@ -181,8 +181,8 @@ Không triển khai nhiều công cụ trùng chức năng nếu chưa có nhu c
 ### Layer 5 – Model & Data
 
 - Ollama.
-- IBM Granite.
-- Qwen hoặc các model nhỏ phù hợp.
+- Qwen2.5 (default Lesson 01: `qwen2.5:3b`).
+- Các model nhỏ phù hợp khác (ví dụ Llama 3.2 1B/3B).
 - Embedding Model.
 - Qdrant hoặc pgvector.
 - PostgreSQL.
@@ -738,7 +738,7 @@ FastAPI Chat Backend
   |
 Ollama API
   |
-IBM Granite Model
+Qwen2.5 3B Model
   |
 Persistent Model Storage
 ```
@@ -746,7 +746,7 @@ Persistent Model Storage
 Sử dụng:
 
 - Ollama.
-- IBM Granite 3.3 2B hoặc model Granite nhỏ tương thích được xác minh.
+- Qwen2.5 3B (`qwen2.5:3b`) làm default; fallback `qwen2.5:1.5b` hoặc `llama3.2:3b` nếu cần.
 - Python FastAPI.
 - React/TypeScript.
 - Kubernetes.

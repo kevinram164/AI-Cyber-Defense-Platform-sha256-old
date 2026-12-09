@@ -37,10 +37,10 @@ spec:
                 fi
                 sleep 5
               done
-              echo "Pulling model granite3.3:2b..."
+              echo "Pulling model qwen2.5:3b..."
               curl -sS -X POST "${OLLAMA_URL}/api/pull" \
                 -H 'Content-Type: application/json' \
-                -d '{"name":"granite3.3:2b","stream":false}'
+                -d '{"name":"qwen2.5:3b","stream":false}'
               echo
               curl -fsS "${OLLAMA_URL}/api/tags"
               echo

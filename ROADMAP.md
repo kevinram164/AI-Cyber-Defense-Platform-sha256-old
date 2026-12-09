@@ -2,6 +2,8 @@
 
 ## Phase 1 – AI Engineering Fundamentals
 
+Reading plan (map sách *Hands-On Large Language Models* → từng lesson): [`docs/learning/phase-01-reading-plan.md`](docs/learning/phase-01-reading-plan.md)
+
 | Lesson | Chủ đề | Trạng thái |
 |--------|--------|------------|
 | 01 | LLM Architecture, Model Serving & Inference | **IN PROGRESS** (code complete; runtime/security exec pending) |

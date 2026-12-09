@@ -16,7 +16,7 @@ Nền tảng học tập và thực hành dài hạn để xây dựng năng l�
 **Phase 1 / Lesson 01 – LLM Architecture, Model Serving & Inference Fundamentals**
 
 ```text
-User → Chat Web UI → FastAPI Chat Backend → Ollama → IBM Granite → PVC
+User → Chat Web UI → FastAPI Chat Backend → Ollama → Qwen2.5 3B → PVC
 ```
 
 Namespace lab: `ai-security-lab`

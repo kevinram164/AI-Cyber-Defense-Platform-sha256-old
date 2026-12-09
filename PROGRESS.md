@@ -37,7 +37,7 @@ Cập nhật theo tiến độ thực tế. Không ghi kết quả kiểm thử 
 
 - Lesson 01 only; no Phase 2 components.
 - Dual Ollama delivery: Helm chart + plain manifests.
-- Default model: `granite3.3:2b` (verify before pull).
+- Default model: `qwen2.5:3b` (CPU-friendly; fallback `qwen2.5:1.5b` / `llama3.2:3b`).
 - Synthetic secret `BANK-LAB-2026` for lab only.
 - No cluster mutations from this session.
 

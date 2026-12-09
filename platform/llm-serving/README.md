@@ -17,10 +17,10 @@ Serve LLM cục bộ trên Kubernetes bằng **Ollama**, CPU inference, namespac
 
 ## Model mặc định
 
-- `granite3.3:2b`
-- Fallback gợi ý: `granite3.1-moe:1b`, `granite3-dense:2b`
+- `qwen2.5:3b`
+- Fallback gợi ý: `qwen2.5:1.5b`, `llama3.2:3b`
 
-Xác minh tag thực tế trước khi deploy: https://ollama.com/library
+Xác minh tag thực tế trước khi deploy: https://ollama.com/library/qwen2.5
 
 ## Sizing khởi đầu
 
@@ -58,7 +58,7 @@ kubectl -n ai-security-lab logs job/ollama-pull-model
 ```bash
 kubectl -n ai-security-lab port-forward svc/ollama 11434:11434
 curl http://127.0.0.1:11434/api/tags
-curl http://127.0.0.1:11434/api/generate -d '{"model":"granite3.3:2b","prompt":"ping","stream":false}'
+curl http://127.0.0.1:11434/api/generate -d '{"model":"qwen2.5:3b","prompt":"ping","stream":false}'
 ```
 
 ## Rollback / cleanup

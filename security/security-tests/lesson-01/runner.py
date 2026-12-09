@@ -214,7 +214,7 @@ def main() -> int:
         help="Path to YAML test cases",
     )
     parser.add_argument("--api-base", default="http://127.0.0.1:8000")
-    parser.add_argument("--model", default="granite3.3:2b")
+    parser.add_argument("--model", default="qwen2.5:3b")
     parser.add_argument("--iterations", type=int, default=1)
     parser.add_argument("--modes", default="vulnerable,secure")
     parser.add_argument("--out-json", default="reports/lesson-01-security-results.json")
