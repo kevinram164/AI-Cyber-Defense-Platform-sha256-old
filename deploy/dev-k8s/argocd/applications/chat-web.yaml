@@ -1,0 +1,32 @@
+# Wave 2 — Chat Web. Image tags từ values-images-chat-web.yaml (Jenkins bump).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ai-lab-chat-web
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: ai-security-lab
+    app.kubernetes.io/component: chat-frontend
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: ai-security-lab
+  source:
+    repoURL: https://github.com/kevinram164/AI-Cyber-Defense-Platform.git
+    targetRevision: main
+    path: deploy/helm/chat-web
+    helm:
+      releaseName: chat-web
+      valueFiles:
+        - values.yaml
+        - values-homelab.yaml
+        - ../../dev-k8s/values/values-images-chat-web.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ai-security-lab
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

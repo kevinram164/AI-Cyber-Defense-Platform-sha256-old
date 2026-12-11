@@ -1,0 +1,33 @@
+# Wave 1 — Chat API. Image tags từ values-images-chat-api.yaml (Jenkins bump).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ai-lab-chat-api
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: ai-security-lab
+    app.kubernetes.io/component: chat-backend
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: ai-security-lab
+  source:
+    repoURL: https://github.com/kevinram164/AI-Cyber-Defense-Platform.git
+    targetRevision: main
+    path: deploy/helm/chat-api
+    helm:
+      releaseName: chat-api
+      valueFiles:
+        - values.yaml
+        - values-homelab.yaml
+        # relative to chart path deploy/helm/chat-api
+        - ../../dev-k8s/values/values-images-chat-api.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ai-security-lab
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

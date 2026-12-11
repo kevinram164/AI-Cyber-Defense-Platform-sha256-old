@@ -1,0 +1,13 @@
+# Shared env overrides for Lesson 01 on dedicated AI node.
+# Applied via ArgoCD valueFiles (relative to each chart path).
+
+namespace: ai-security-lab
+
+nodeSelector:
+  workertype: ai
+
+tolerations:
+  - key: workload
+    operator: Equal
+    value: ai
+    effect: NoSchedule

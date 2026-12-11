@@ -1,0 +1,21 @@
+# Env / scheduling for dedicated AI node. Image tags: deploy/dev-k8s/values/values-images-chat-api.yaml
+namespace: ai-security-lab
+
+ollama:
+  baseUrl: http://ollama.ai-security-lab.svc.cluster.local:11434
+  defaultModel: qwen2.5:3b
+
+env:
+  logLevel: INFO
+  securityLabEnabled: "true"
+  labSecretValue: BANK-LAB-2026
+  logPrompts: "false"
+
+nodeSelector:
+  workertype: ai
+
+tolerations:
+  - key: workload
+    operator: Equal
+    value: ai
+    effect: NoSchedule

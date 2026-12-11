@@ -1,0 +1,31 @@
+# Homelab / dev-k8s — dedicated AI node npd-worker05
+# Node must be labeled workertype=ai and tainted workload=ai:NoSchedule
+# (see scripts/label-ai-node.ps1 and deploy/dev-k8s/README.md)
+
+namespace: ai-security-lab
+createNamespace: true
+
+resources:
+  requests:
+    cpu: "3"
+    memory: 6Gi
+  limits:
+    cpu: "5"
+    memory: 12Gi
+
+persistence:
+  enabled: true
+  storageClassName: nfs-csi
+  size: 20Gi
+
+model:
+  name: qwen2.5:3b
+
+nodeSelector:
+  workertype: ai
+
+tolerations:
+  - key: workload
+    operator: Equal
+    value: ai
+    effect: NoSchedule

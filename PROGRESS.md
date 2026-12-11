@@ -24,27 +24,36 @@ Cập nhật theo tiến độ thực tế. Không ghi kết quả kiểm thử 
 
 | Item | Status | Evidence |
 |------|--------|----------|
-| Feature branch | DONE | `feature/phase-01-lesson-01-llm-fundamentals` |
-| Local python/node/kubectl/helm | MISSING | Not in PATH on agent Windows session |
-| Kubernetes discovery | NOT TESTED | Use `scripts/cluster-discovery.ps1` on admin host |
-| Ollama deployed | NOT TESTED | |
-| Model download | NOT TESTED | |
-| Chat API runtime | NOT TESTED | |
-| Chat UI runtime | NOT TESTED | |
+| Feature branch / remote | DONE | Repo `AI-Cyber-Defense-Platform`; working on `main` |
+| Local python/node/kubectl/helm | DONE | kubectl + helm; python/node present; **docker MISSING** |
+| Kubernetes discovery | DONE (2026-12-11) | Context `kubernetes-admin@kubernetes`; SC `nfs-csi`; Harbor `npd-harbor.co` |
+| Dedicated AI node | READY (not labeled yet) | `npd-worker05` joined; ~6c/~16Gi; low allocation — awaiting `scripts/label-ai-node.ps1` |
+| GitOps manifests | DONE (code) | `deploy/dev-k8s/argocd/*` (AppProject + app-of-apps + ollama/chat apps) |
+| Ollama sizing | DONE | Dedicated node: request 3CPU/6Gi, limit 5CPU/12Gi; `workertype=ai` + taint toleration |
+| Ollama deployed | NOT TESTED | Await: label node → push Git → apply ArgoCD root |
+| Model download | NOT TESTED | Target `qwen2.5:3b` |
+| Chat API runtime | NOT TESTED | Needs Harbor images + manual Argo sync |
+| Chat UI runtime | NOT TESTED | Needs Harbor images + manual Argo sync |
 | Security tests executed | NOT TESTED | Report marked NOT TESTED |
 
 ## Decisions logged
 
 - Lesson 01 only; no Phase 2 components.
-- Dual Ollama delivery: Helm chart + plain manifests.
-- Default model: `qwen2.5:3b` (CPU-friendly; fallback `qwen2.5:1.5b` / `llama3.2:3b`).
+- Default model: `qwen2.5:3b` (fallback `qwen2.5:1.5b` / `llama3.2:3b`).
 - Synthetic secret `BANK-LAB-2026` for lab only.
-- No cluster mutations from this session.
+- **Dedicated node:** `npd-worker05` with `workertype=ai` + taint `workload=ai:NoSchedule`.
+- **Deploy model:** GitOps (ArgoCD app-of-apps) giống npd-shop/fineract — không helm tay cho môi trường chính.
+- Chat apps: manual sync until Harbor images exist; Ollama: automated sync.
 
 ## Next actions for user
 
-1. Chạy discovery read-only trên máy có kubectl.
-2. Build images (chat-api, chat-web) đẩy Harbor.
-3. Deploy Ollama → pull model → deploy API/UI.
-4. Chạy security runner với `--iterations 3` (hoặc hơn).
-5. Review kết quả thật trong `reports/`.
+Làm **đúng thứ tự** trong `deploy/dev-k8s/README.md`:
+
+0. `scripts/label-ai-node.sh` (npd-worker05)
+1. `scripts/harbor-setup-project.sh` → lấy PULL/PUSH token
+2. Pipe `vault-seed-ai-security-lab.sh` vào vault-0
+3. `vault-setup-k8s-auth.sh` (cloud-native-platform, đã thêm ai-security-lab) + `create-harbor-pull-secret.sh`
+4. Commit/push AI repo + **jenkins-shared-library** (`ai-cyber-defense` catalog) + vault-setup trên cloud-native-platform
+5. `scripts/bootstrap-dev-k8s.sh` → verify Ollama trên worker05
+6. Tạo Jenkins Multibranch → `BUILD_TARGET=all` → Harbor + bump values-images
+7. Verify chat pods + security runner

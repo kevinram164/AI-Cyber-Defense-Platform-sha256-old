@@ -1,0 +1,23 @@
+# Root AI Security Lab (dev-k8s):
+#   kubectl apply -f deploy/dev-k8s/argocd/appproject.yaml -f deploy/dev-k8s/argocd/app-of-apps.yaml
+# Yêu cầu (xem README): Bước 0–4 xong — AI node labeled, Vault seed secret/ai-security-lab/*,
+# harbor-pull-creds trong ai-security-lab, Git đã push origin/main.
+# Chat images: Jenkins Multibranch (Bước 6) bump values-images-chat-*.yaml rồi Argo selfHeal.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ai-security-lab-root-dev-k8s
+  namespace: argocd
+spec:
+  project: ai-security-lab
+  source:
+    repoURL: https://github.com/kevinram164/AI-Cyber-Defense-Platform.git
+    targetRevision: main
+    path: deploy/dev-k8s/argocd/applications
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

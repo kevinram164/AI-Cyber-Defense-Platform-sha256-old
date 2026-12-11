@@ -1,0 +1,7 @@
+# Index — Jenkins bumps per-service files (aiops-style):
+#   values-images-chat-api.yaml  (helmKey: image)
+#   values-images-chat-web.yaml  (helmKey: image)
+#
+# Harbor project: npd-harbor.co/ai-security-lab
+# Robot push: secret/ai-security-lab/harbor (Vault → jenkins-kaniko)
+# Robot pull: secret/ai-security-lab/harbor-pull → K8s Secret harbor-pull-creds

@@ -7,8 +7,16 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - Default Lesson 01 model: `granite3.3:2b` → `qwen2.5:3b` (CPU-friendly, free, better Vietnamese for lab).
+- Lesson 01 deploy path: Helm tay → **GitOps ArgoCD** (`deploy/dev-k8s`), dedicated node `npd-worker05`.
 
 ### Added
+
+- `deploy/dev-k8s/` AppProject, app-of-apps, Applications (ollama auto; chat manual).
+- Deploy scripts giống fineract/shop: `harbor-setup-project.sh`, `vault-seed-ai-security-lab.sh`, `bootstrap-dev-k8s.sh`, `label-ai-node.sh|.ps1`.
+- README `deploy/dev-k8s/README.md` — Harbor → Vault → pull-secret → GitOps → **Jenkins**.
+- `Jenkinsfile` + catalog `ai-cyber-defense` trong `jenkins-shared-library` (`Projects.groovy`).
+- `cloud-native-platform` `vault-setup-k8s-auth.sh`: policy/role `ai-security-lab` (+ jenkins-kaniko paths).
+
 
 - Cursor rules under `.cursor/rules/` (project, architecture, coding, security, kubernetes, testing, learning).
 - Core docs: `README.md`, `ROADMAP.md`, `PROGRESS.md`, `Makefile`, `.gitignore`.

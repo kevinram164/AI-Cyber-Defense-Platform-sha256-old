@@ -7,6 +7,11 @@ image:
   tag: "0.1.0"
   pullPolicy: IfNotPresent
 
+imagePullSecrets: []
+
+nodeSelector: {}
+tolerations: []
+
 service:
   type: ClusterIP
   port: 8000

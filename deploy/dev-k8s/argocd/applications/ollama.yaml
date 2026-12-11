@@ -1,0 +1,32 @@
+# Wave 0 — Ollama + model pull job (public image ollama/ollama).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ai-lab-ollama
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: ai-security-lab
+    app.kubernetes.io/component: llm-serving
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: ai-security-lab
+  source:
+    repoURL: https://github.com/kevinram164/AI-Cyber-Defense-Platform.git
+    targetRevision: main
+    path: platform/llm-serving/helm/ollama
+    helm:
+      releaseName: ollama
+      valueFiles:
+        - values.yaml
+        # relative to chart path platform/llm-serving/helm/ollama
+        - ../../../../deploy/dev-k8s/values/values-ollama.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ai-security-lab
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

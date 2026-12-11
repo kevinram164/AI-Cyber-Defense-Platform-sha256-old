@@ -1,0 +1,8 @@
+# Image tags — Jenkins GitOpsUpdater bumps `image.tag` (helmKey: image).
+image:
+  repository: npd-harbor.co/ai-security-lab/chat-web
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: harbor-pull-creds

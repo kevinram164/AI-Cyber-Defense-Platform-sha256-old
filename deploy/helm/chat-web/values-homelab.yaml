@@ -1,0 +1,11 @@
+# Scheduling for dedicated AI node. Image tags: deploy/dev-k8s/values/values-images-chat-web.yaml
+namespace: ai-security-lab
+
+nodeSelector:
+  workertype: ai
+
+tolerations:
+  - key: workload
+    operator: Equal
+    value: ai
+    effect: NoSchedule
